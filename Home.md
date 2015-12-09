@@ -6,6 +6,6 @@ For more details on specific components of the clustering procedure, see the cor
 2. Feature selection
 3. Gaussian Mixture Model Clustering
 4. Manipulating GMMs
-5 Applying template GMMs
+5. Applying template GMMs
 
 The page General Workflow outlines the approach I've used to cluster large multi-electrode datasets.
