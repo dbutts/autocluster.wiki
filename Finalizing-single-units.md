@@ -5,8 +5,10 @@ After running _apply_refclusters_ you will have clustered all the data. The last
 3. KLUDGE: I select the set of SUs which are sufficiently well isolated, and not duplicates etc., by hand-coding it into the vector _init_use_SUs_ (separate one for each experiment of course). Should offload this to a separate file at least...
 4. After this point I'll usually run the cell "compute cluster stats for each block for putative SUs", which will  automatically figure out which blocks were sufficiently well isolated for each SU (at least first pass). I'll then run the cell "Create scatterplots for each block" to make summary figures. I'll then inspect these to see if I need to further exclude any blocks as being too poorly isolated for a any SU clusters. 
 4. Similar KLUDGE: In order to 'manually exclude' blocks, I again hard-code this into the array _SU_ID_mat_. This array keeps track of the SU ID assigned to each cluster in each block. So it's a BxC array, where B is the number of blocks, and C is the cluster number. To mark a particular cluster/block as not isolated, just set that element of the array to nan. Similarly, if there is an SU that drifts from one probe to another over time, it might be best captured by cluster 1 for the first 10 blocks, but then cluster 2 captures it better for the remaining blocks. In this case (lets say this is SU number 1), you can say: 
-    SU_ID_mat(1:10,1) = 1; %best cluster is 1 for first 10 blocks
-    SU_ID_mat(11:end,1) = nan;
-    SU_ID_mat(1:10,2) = nan; 
-    SU_ID_mat(11:end,2) = 1; %best cluster for SU 1 is 2 for remaining blocks
+'''    
+SU_ID_mat(1:10,1) = 1 
+SU_ID_mat(11:end,1) = nan
+SU_ID_mat(1:10,2) = nan 
+SU_ID_mat(11:end,2) = 1 
+'''
 Obviously, this is a clumsy way to do this, but I just never got around to fixing it...
