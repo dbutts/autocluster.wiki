@@ -1,0 +1,13 @@
+A key step in the spike clustering process is selecting a good set of waveform features (both the type and number of features to use). The general approach used here is to try a handful of different features and see which gives the best clustering (in terms of a dprime measure of cluster separation). 
+
+* Somewhat arbitrarily, I use four features always. This seems to give pretty decent results (sometimes better than with just 2 features I think), and the GMM fitting stays pretty robust. It simplifies things to just fix this number upfront, but of course it's something that could be varied (hard to compare cluster separability across feature spaces with different dimensionality though).
+
+* For a given set of features (say principle components), one could select the best set of 4 in a number of ways. One way is to find the set of dimensions whose marginal dists are most non-gaussian (using a KS test against the corresponding normal dist). This seems to work well in some cases.
+
+* The algo (_autocluster_init_) first tries using PCs. For this is just takes the first 4 PCs (highest variance).
+
+* It then tries using different dimensions of the waveforms themselves (i.e., different time samples/channels). For this, I find that the KS-test for non-Gaussianity is useful for picking a set of 4 good voltage dimensions. To make sure that it doesn't take 4 highly redundant dimensions (say the four samples surrounding the peak), I plot the KS stat vs time on each channel, and use the top 4 largest local maxima of this function.
+
+* One can also use different heuristic measures, such as the sum-squared energy of each spike waveform, or the energy of its time derivative. My default is not to use these, but it's not clear to me if they're worth including in the list or not.
+
+* After trying an initial 'fixed' set of features, the algo (_autocluster_init_) will then pick the one providing the best clustering and try one last set of features ("template_features"). Basically, it will compute the set of average waveforms for each cluster (and maybe some additional templates, like their time derivatives), and compute the template-matching score of each spike to each of these templates. So, if you have 4 templates, you get a 4-dim feature space for each spike. This sometimes works better than the features that were used to produce the clustering which gave you the templates in the first place. Plus, if you get a better clustering, you can recompute the templates, get new template_scores, and repeat the process. So, it does this iteratively to convergence. Most often the iteration part doesn't help much (though I have seen it make quite a difference), but testing the template_features seems to be an important step overall.
