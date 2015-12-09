@@ -3,10 +3,10 @@ The Autocluster package provides a set of functions for performing semi-supervis
 
 For more details on specific components of the clustering procedure, see the corresponding pages of the WIKI:
 
-1. Spike detection and extraction
-2. Feature selection
-3. Gaussian Mixture Model Clustering
-4. Manipulating GMMs
-5. Applying template GMMs
+**1. Spike detection and extraction**
+**2. Feature selection**
+**3. Gaussian Mixture Model Clustering**
+**4. Manipulating GMMs**
+**5. Applying template GMMs**
 
-The page General Workflow outlines the approach I've used to cluster large multi-electrode datasets.
+The page **General Workflow** outlines the approach I've used to cluster large multi-electrode datasets.
