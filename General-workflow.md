@@ -1,1 +1,2 @@
 #General workflow
+The general analysis workflow I've been using is as follows. I assume here that we're starting with a set of broadband continuous voltage signals from an electrode array. Most of these functions could be applied with spike data recorded as pre-extracted waveform 'snippets' as well.
